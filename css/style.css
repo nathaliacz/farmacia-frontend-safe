@@ -1,0 +1,9 @@
+/* Customizando a barra de rolagem para a lista de resultados */
+#lista-resultados::-webkit-scrollbar {
+    width: 8px;
+}
+
+#lista-resultados::-webkit-scrollbar-thumb {
+    background-color: #0d6efd; /* Cor primária do Bootstrap */
+    border-radius: 4px;
+}
