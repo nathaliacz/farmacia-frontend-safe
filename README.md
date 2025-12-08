@@ -1,281 +1,128 @@
-Farmácia Alto Custo – Front-End
+# Farmácia Alto Custo — Front-End
 
-Interface web para busca de medicamentos de alto custo, login de usuário/farmácia, administração e integração com Google Maps.
+Este repositório contém a interface front-end do projeto **Farmácia Alto Custo**, desenvolvido para consulta de medicamentos de alto custo, localização de farmácias próximas, cadastro de usuários e gestão de estoque para farmácias.
 
-1. Tecnologias Utilizadas
+---
 
-HTML5
+## 🚀 Funcionalidades
 
-CSS3 | Bootstrap 5
+### 👤 Usuário
+- Cadastro de usuário  
+- Login de usuário  
+- Gestão de endereços  
+- Busca por medicamentos  
+- Exibição de farmácias próximas  
+- Integração com Google Maps API  
 
-JavaScript (ES6+)
+### 🏥 Farmácia
+- Login de farmácia  
+- Cadastro de farmácia  
+- Exibir dados cadastrados da farmácia  
+- Gerenciamento de estoque (listar, adicionar e visualizar medicamentos disponíveis)  
 
-Fetch API
+---
 
-Google Maps JavaScript API
+## 🗂 Arquitetura do Projeto
 
-Integração REST com o back-end Spring Boot
-
-2. Estrutura do Projeto
 farmacia-frontend-safe/
+│
+├── css/
+│ └── style.css
+│
+├── js/
+│ ├── login.js
+│ ├── admin.js
+│ ├── enderecosUsuario.js
+│ ├── app.js
+│ └── config.js
 │
 ├── index.html
 ├── login.html
 ├── admin.html
-│
-├── css/
-│   └── style.css
-│
-└── js/
-    ├── app.js
-    ├── login.js
-    ├── admin.js
-    ├── enderecosUsuario.js
-    └── config.js   ← NÃO vai para o GitHub (chave da API)
+└── README.md
 
-3. Telas do Sistema
-index.html — Tela de Busca
 
-Funcionalidades:
+---
 
-Busca farmácias próximas que possuem o medicamento informado.
+## 🔧 Tecnologias Utilizadas
 
-Usuário insere:
+- **HTML5**
+- **CSS3 / Bootstrap 5**
+- **JavaScript (ES6+)**
+- **Fetch API**
+- **LocalStorage**
+- **Google Maps JavaScript API**
 
-Nome do medicamento
+---
 
-CEP / localização
+## 🌐 Como Executar o Projeto
 
-Raio em km
+### 1️⃣ Baixe o repositório
 
-Mapa do Google Maps marca todas as farmácias encontradas.
+```bash
+git clone https://github.com/nathaliacz/farmacia-frontend-safe.git
 
-Lista lateral mostra nome, endereço e distância.
+Abra a pasta do projeto
+cd farmacia-frontend-safe
 
-Quando o usuário está logado:
+Inicie um servidor local
 
-Exibe nome e e-mail
+(opcional — mas recomendado)
 
-Exibe lista de endereços cadastrados
+No VS Code:
+Extensão → Live Server → "Open with Live Server"
 
-Permite adicionar novos endereços (via API)
+Ou use Python:
+python -m http.server 5500
 
-login.html — Login de Usuário/Farmácia
+Acesse:
+http://localhost:5500/
 
-O usuário escolhe:
+Integração com o Back-End
 
-Login como Usuário
+O front-end consome a API disponível no repositório:
 
-Envia { email, senha }
+https://github.com/nathaliacz/farmacia-alto-custo-api
 
-Endpoint: /api/v1/usuarios/login
+Endpoints principais utilizados:
 
-Login como Farmácia
+Usuário
+POST /api/v1/usuarios
+POST /api/v1/usuarios/login
+GET  /api/v1/usuarios/{id}
 
-Envia { email, senhaHash }
+Farmácia
+POST /api/v1/farmacias
+POST /api/v1/farmacias/login
+GET  /api/v1/farmacias/{id}
+GET  /api/v1/farmacias/proximas?cep=XXXX&raio=XX
 
-Endpoint: /api/v1/farmacias/login
+Estoque
+POST /api/v1/estoque?farmaciaId=1&medicamentoId=2&quantidade=10
+GET  /api/v1/estoque/por-farmacia/{id}
+GET  /api/v1/estoque/por-medicamento/{id}
 
-Após sucesso:
+Google Maps API
 
-Usuário → index.html
-
-Farmácia → admin.html
-
-Todos os dados retornados ficam salvos em
-localStorage.usuarioLogado.
-
-admin.html — Painel Administrativo
-
-Disponível somente após login da farmácia.
-
-Exibe no topo:
-
-Farmácia logada: Nome Fantasia (email)
-
-Abas disponíveis:
-
-Cadastro de Farmácia
-
-Nome fantasia
-
-Razão social
-
-CNPJ
-
-E-mail
-
-Telefone
-
-Senha
-
-Endereço completo
-
-Envia POST para:
-/api/v1/farmacias
-
-Cadastro de Usuário
-
-Nome
-
-CPF
-
-E-mail
-
-Senha
-
-Envia POST para:
-/api/v1/usuarios
-
-4. Arquivos JavaScript
-app.js
-
-Responsável por:
-
-Integrar o formulário de busca ao backend
-
-Fazer requisição:
-
-GET /api/v1/farmacias/proximas-por-medicamento?cep=...&raio=...&medicamento=...
-
-
-Renderizar marcadores no Google Maps
-
-Renderizar lista lateral de farmácias
-
-login.js
-
-Determina se o login é de usuário ou farmácia
-
-Monta o body corretamente:
-
-{email, senha}
-
-{email, senhaHash}
-
-Salva usuarioLogado no localStorage
-
-Redireciona para a tela correta
-
-admin.js
-
-Após o login:
-
-Mostra no painel qual farmácia/usuário está logado
-
-Envia cadastro de farmácia
-
-Envia cadastro de usuário
-
-Mostra mensagens de sucesso/erro
-
-
-enderecosUsuario.js
-
-Quando um usuário está logado:
-
-Lista os endereços vinculados ao usuário
-
-Envia novos endereços para:
-
-POST /api/v1/usuarios/{id}/enderecos
-
-
-Permite deletar endereços
-
-config.js (arquivo local, não versionado)
-
-Deve conter:
+O arquivo config.js contém a configuração da API:
 
 const GOOGLE_API_KEY = "SUA_CHAVE_AQUI";
 
+Você deve inserir sua própria API Key válida do Google Maps.
 
-Esse arquivo é ignorado no GitHub por segurança.
+🛡 Segurança & Boas Práticas
 
-5. Como Rodar o Front-End
-Clonar o repositório
-git clone https://github.com/nathaliacz/farmacia-frontend-safe.git
-cd farmacia-frontend-safe
+Senhas nunca são armazenadas no front-end
 
-Criar o arquivo obrigatório js/config.js
+Login usa LocalStorage apenas para identificação de sessão
 
-(não vem no GitHub por segurança da API)
+Comunicação é feita via HTTPS quando em produção
 
-Crie o arquivo:
+O front-end não armazena dados sensíveis
 
-js/config.js
+Autora
+Nathália Aparecida Costa Zaguini
+Projeto acadêmico — FATEC
 
-
-E coloque:
-
-const GOOGLE_API_KEY = "SUA_CHAVE_REAL_AQUI";
-
-Rodar o back-end
-
-O front depende da API rodando em:
-
-http://localhost:8080
-
-
-Certifique-se que o servidor está ativo antes de abrir o front.
-
-Abrir o site
-
-Abra o arquivo:
-
-index.html
-
-
-Ou use um Live Server.
-
-6. Comunicação com o Back-End (REST API)
-
-O front consome endpoints como:
-
-Busca de farmácias:
-GET /api/v1/farmacias/proximas-por-medicamento
-
-Login de usuário:
-POST /api/v1/usuarios/login
-
-Login de farmácia:
-POST /api/v1/farmacias/login
-
-Endereços do usuário:
-GET /api/v1/usuarios/{id}/enderecos
-POST /api/v1/usuarios/{id}/enderecos
-DELETE /api/v1/enderecos/{id}
-
-Estoque:
-GET /api/v1/estoque/por-farmacia/{id}
-POST /api/v1/estoque?farmaciaId=X&medicamentoId=Y&quantidade=Z
-
-7. Fluxo Completo do Sistema
-
-Usuário abre index.html.
-
-Pode:
-
-Pesquisar medicamento sem login
-
-Cadastrar endereço (se logado)
-
-Farmácia abre login.html, faz login.
-
-É redirecionada para admin.html.
-
-Pode cadastrar:
-
-Nova farmácia
-
-Novo usuário
-
-Farmácia pode gerenciar estoque (futuro).
-
-8. Observações Importantes
-
-A API do Google Maps deve estar habilitada no console da Google Cloud.
-
-O arquivo config.js é fundamental para o mapa funcionar.
-
-O projeto segue arquitetura REST, comunicação JSON e navegação 100% client-side.
+Licença
+Este projeto é de uso educacional e não possui fins comerciais.
