@@ -26,6 +26,65 @@
         </div>
     </div>
 
+    <!-- PAINEL DA FARMÁCIA LOGADA -->
+    <div id="painelFarmacia" class="card mb-4" style="display: none;">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span class="fw-bold">Dados da Farmácia Logada</span>
+            <button class="btn btn-outline-danger btn-sm" onclick="logoutFarmacia()">
+                Sair
+            </button>
+        </div>
+        <div class="card-body">
+
+            <!-- Dados básicos -->
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Nome Fantasia:</strong> <span id="nomeFarmaciaPainel"></span></p>
+                    <p><strong>Razão Social:</strong> <span id="razaoSocialPainel"></span></p>
+                    <p><strong>CNPJ:</strong> <span id="cnpjFarmaciaPainel"></span></p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>E-mail:</strong> <span id="emailFarmaciaPainel"></span></p>
+                    <p><strong>Telefone:</strong> <span id="telefoneFarmaciaPainel"></span></p>
+                    <p><strong>Endereço:</strong> <span id="enderecoFarmaciaPainel"></span></p>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- Estoque -->
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="mb-0">Estoque da Farmácia</h5>
+                <button class="btn btn-primary btn-sm"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modalMedicamento">
+                    Adicionar medicamento ao estoque
+                </button>
+            </div>
+
+            <p id="msgEstoque" class="text-muted"></p>
+
+            <div class="table-responsive">
+                <table class="table table-sm table-striped">
+                    <thead>
+                    <tr>
+                        <th>Medicamento</th>
+                        <th>Fabricante</th>
+                        <th>Tarja</th>
+                        <th>Princípio Ativo</th>
+                        <th class="text-end">Quantidade</th>
+                    </tr>
+                    </thead>
+                    <tbody id="tabelaEstoque">
+                    <!-- preenchido via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+    <!-- FIM PAINEL FARMÁCIA -->
+
     <!-- Abas -->
     <ul class="nav nav-tabs" id="adminTabs" role="tablist">
         <li class="nav-item" role="presentation">
@@ -169,6 +228,40 @@
                     <p id="mensagemUsuario" class="fw-bold mt-2"></p>
                 </div>
             </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL PARA ADICIONAR MEDICAMENTO AO ESTOQUE -->
+<div class="modal fade" id="modalMedicamento" tabindex="-1" aria-labelledby="modalMedicamentoLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalMedicamentoLabel">Adicionar Medicamento ao Estoque</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+
+                <div class="mb-2">
+                    <label class="form-label">ID do Medicamento</label>
+                    <input id="medId" type="number" class="form-control" placeholder="Ex: 1, 2, 3...">
+                    <div class="form-text">
+                        Use o ID de um medicamento já cadastrado no sistema.
+                    </div>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Quantidade</label>
+                    <input id="medQuantidade" type="number" min="1" class="form-control" value="1">
+                </div>
+
+                <div id="msgModal" class="mt-2 fw-bold"></div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" onclick="salvarMedicamento()">Salvar</button>
+            </div>
         </div>
     </div>
 </div>

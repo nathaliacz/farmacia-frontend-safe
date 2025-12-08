@@ -1,4 +1,4 @@
-// A base da URL para a sua API Spring Boot 
+// A base da URL para a API Spring Boot 
 const API_BASE_URL = 'http://localhost:8080/api/v1/farmacias';
 
 let map;
@@ -8,7 +8,6 @@ let markers = []; // Array para guardar os marcadores e poder limpá-los
 // Esta função é chamada automaticamente quando a API do Google Maps carrega
 // O nome dela precisa ser global (window.initMap) para que o script do Google Maps funcione.
 window.initMap = function () {
-    // Centraliza na região de Suzano / Alto Tietê
     const initialCoords = { lat: -23.54, lng: -46.31 };
 
     map = new google.maps.Map(document.getElementById('map'), {

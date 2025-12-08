@@ -5,11 +5,15 @@ async function realizarLogin() {
     const senha = document.getElementById("senha").value;
 
     const mensagem = document.getElementById("mensagem");
-    mensagem.innerText = "";
+    if (mensagem) {
+        mensagem.innerText = "";
+    }
 
     if (!email || !senha) {
-        mensagem.innerText = "Preencha todos os campos!";
-        mensagem.style.color = "red";
+        if (mensagem) {
+            mensagem.innerText = "Preencha todos os campos!";
+            mensagem.style.color = "red";
+        }
         return;
     }
 
@@ -18,10 +22,10 @@ async function realizarLogin() {
         ? "http://localhost:8080/api/v1/usuarios/login"
         : "http://localhost:8080/api/v1/farmacias/login";
 
-    // agora o corpo bate com o DTO LoginRequest (email + senha)
+    // AGORA OS DOIS (usuário e farmácia) usam o mesmo DTO: { email, senha }
     const body = {
         email: email,
-        senha: senha   // senha pura, o backend faz o hash
+        senha: senha   // senha pura, backend faz o hash
     };
 
     try {
@@ -35,21 +39,22 @@ async function realizarLogin() {
         const raw = await response.text();
 
         if (!response.ok) {
-            // se vier um JSON (futuro), tenta parsear; se não, mostra o texto mesmo
             let msg = raw;
             try {
                 const parsed = JSON.parse(raw);
                 msg = parsed.message || raw;
             } catch (e) {
-                // ignora, raw já é a mensagem
+                // se não for JSON, usa o texto mesmo
             }
 
-            mensagem.innerText = msg || "Falha no login.";
-            mensagem.style.color = "red";
+            if (mensagem) {
+                mensagem.innerText = msg || "Falha no login.";
+                mensagem.style.color = "red";
+            }
             return;
         }
 
-        // se chegou aqui, deu 200 – tenta interpretar como JSON
+        // sucesso (200) – tenta interpretar como JSON (usuário ou farmácia)
         let data = {};
         try {
             data = raw ? JSON.parse(raw) : {};
@@ -57,10 +62,12 @@ async function realizarLogin() {
             data = {};
         }
 
-        mensagem.innerText = "Login realizado com sucesso!";
-        mensagem.style.color = "green";
+        if (mensagem) {
+            mensagem.innerText = "Login realizado com sucesso!";
+            mensagem.style.color = "green";
+        }
 
-        // salva login no navegador (opcional)
+        // salva login no navegador
         localStorage.setItem("usuarioLogado", JSON.stringify(data));
 
         // redireciona para o painel
@@ -72,7 +79,9 @@ async function realizarLogin() {
 
     } catch (error) {
         console.error(error);
-        mensagem.innerText = "Erro na requisição.";
-        mensagem.style.color = "red";
+        if (mensagem) {
+            mensagem.innerText = "Erro na requisição.";
+            mensagem.style.color = "red";
+        }
     }
 }

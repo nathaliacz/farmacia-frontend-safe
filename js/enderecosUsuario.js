@@ -1,6 +1,4 @@
-// ================================
 // CONTROLE DE LOGIN NO INDEX
-// ================================
 
 let usuarioLogado = null; // vai ser preenchido depois
 
@@ -43,17 +41,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-// ================================
 // FUNÇÃO DE LOGOUT (GLOBAL)
-// ================================
 window.logout = function () {
     localStorage.removeItem("usuarioLogado");
     window.location.href = "index.html";
 };
 
-// ================================
 // LISTAR ENDEREÇOS
-// ================================
 async function carregarEnderecos() {
     if (!usuarioLogado) return;
 
@@ -108,9 +102,7 @@ async function carregarEnderecos() {
     }
 }
 
-// ================================
 // SALVAR ENDEREÇO (GLOBAL)
-// ================================
 window.salvarEndereco = async function () {
     if (!usuarioLogado) {
         alert("Faça login para salvar endereços.");
@@ -184,9 +176,7 @@ window.salvarEndereco = async function () {
     }
 };
 
-// ================================
 // EXCLUIR ENDEREÇO (GLOBAL)
-// ================================
 window.excluirEndereco = async function (id) {
     if (!confirm("Deseja excluir este endereço?")) return;
 
@@ -207,9 +197,7 @@ window.excluirEndereco = async function (id) {
     }
 };
 
-// ================================
 // USAR CEP NA BUSCA (GLOBAL)
-// ================================
 window.usarEndereco = function (cep) {
     const campo = document.getElementById("input-localizacao");
     if (!campo) return;
