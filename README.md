@@ -1,12 +1,14 @@
+---
+
 # Farmácia Alto Custo — Front-End
 
-Este repositório contém a interface front-end do projeto **Farmácia Alto Custo**, desenvolvido para consulta de medicamentos de alto custo, localização de farmácias próximas, cadastro de usuários e gestão de estoque para farmácias.
+Este repositório contém a interface front-end do projeto Farmácia Alto Custo, desenvolvida para consulta de medicamentos de alto custo, localização de farmácias próximas, cadastro de usuários e gestão de estoque para farmácias.
 
 ---
 
-## 🚀 Funcionalidades
+## Funcionalidades
 
-### 👤 Usuário
+### Usuário
 - Cadastro de usuário  
 - Login de usuário  
 - Gestão de endereços  
@@ -14,111 +16,154 @@ Este repositório contém a interface front-end do projeto **Farmácia Alto Cust
 - Exibição de farmácias próximas  
 - Integração com Google Maps API  
 
-### 🏥 Farmácia
+### Farmácia
 - Login de farmácia  
 - Cadastro de farmácia  
-- Exibir dados cadastrados da farmácia  
-- Gerenciamento de estoque (listar, adicionar e visualizar medicamentos disponíveis)  
+- Exibição dos dados cadastrados  
+- Gerenciamento de estoque (listar, adicionar e visualizar itens)  
 
 ---
 
-## 🗂 Arquitetura do Projeto
+## Estrutura do Projeto
 
 farmacia-frontend-safe/
+│
+├── css/
+│ └── style.css
+│
+├── js/
+│ ├── login.js
+│ ├── admin.js
+│ ├── enderecosUsuario.js
+│ ├── app.js
+│ └── config.js
 │
 ├── index.html
 ├── login.html
 ├── admin.html
-│
-├── css/
-│   └── style.css
-│
-└── js/
-    ├── app.js
-    ├── login.js
-    ├── admin.js
-    ├── enderecosUsuario.js
-    └── config.js   ← NÃO vai para o GitHub (chave da API)
+└── README.md
 
-## 🔧 Tecnologias Utilizadas
-
-- **HTML5**
-- **CSS3 / Bootstrap 5**
-- **JavaScript (ES6+)**
-- **Fetch API**
-- **LocalStorage**
-- **Google Maps JavaScript API**
+yaml
+Copiar código
 
 ---
 
-## 🌐 Como Executar o Projeto
+## Tecnologias Utilizadas
 
-### 1️⃣ Baixe o repositório
+- HTML5  
+- CSS3 / Bootstrap 5  
+- JavaScript (ES6+)  
+- Fetch API  
+- LocalStorage  
+- Google Maps JavaScript API  
 
-```bash
+---
+
+## Como Executar o Projeto
+
+### 1. Baixar o repositório
+
 git clone https://github.com/nathaliacz/farmacia-frontend-safe.git
 
-Abra a pasta do projeto
+shell
+Copiar código
+
+### 2. Acessar a pasta
+
 cd farmacia-frontend-safe
 
-Inicie um servidor local
+perl
+Copiar código
 
-(opcional — mas recomendado)
+### 3. Iniciar um servidor local (opcional, mas recomendado)
 
-No VS Code:
-Extensão → Live Server → "Open with Live Server"
+Usando Live Server no VS Code:
 
-Ou use Python:
+- Clique com botão direito no arquivo `index.html`
+- Escolha "Open with Live Server"
+
+Ou usando Python:
+
 python -m http.server 5500
 
+makefile
+Copiar código
+
 Acesse:
+
 http://localhost:5500/
 
-Integração com o Back-End
+yaml
+Copiar código
 
-O front-end consome a API disponível no repositório:
+---
+
+## Integração com Back-End
+
+O front-end chama a API disponível em:
 
 https://github.com/nathaliacz/farmacia-alto-custo-api
 
-Endpoints principais utilizados:
+### Endpoints utilizados
 
-Usuário
+#### Usuário
 POST /api/v1/usuarios
 POST /api/v1/usuarios/login
-GET  /api/v1/usuarios/{id}
+GET /api/v1/usuarios/{id}
 
-Farmácia
+shell
+Copiar código
+
+#### Farmácia
 POST /api/v1/farmacias
 POST /api/v1/farmacias/login
-GET  /api/v1/farmacias/{id}
-GET  /api/v1/farmacias/proximas?cep=XXXX&raio=XX
+GET /api/v1/farmacias/{id}
+GET /api/v1/farmacias/proximas?cep=XXXX&raio=XX
 
-Estoque
+shell
+Copiar código
+
+#### Estoque
 POST /api/v1/estoque?farmaciaId=1&medicamentoId=2&quantidade=10
-GET  /api/v1/estoque/por-farmacia/{id}
-GET  /api/v1/estoque/por-medicamento/{id}
+GET /api/v1/estoque/por-farmacia/{id}
+GET /api/v1/estoque/por-medicamento/{id}
 
-Google Maps API
+yaml
+Copiar código
 
-O arquivo config.js contém a configuração da API:
+---
+
+## Google Maps API
+
+O arquivo `js/config.js` inclui:
 
 const GOOGLE_API_KEY = "SUA_CHAVE_AQUI";
 
-Você deve inserir sua própria API Key válida do Google Maps.
+yaml
+Copiar código
 
-🛡 Segurança & Boas Práticas
+A chave deve ser fornecida por você.
 
-Senhas nunca são armazenadas no front-end
+---
 
-Login usa LocalStorage apenas para identificação de sessão
+## Segurança
 
-Comunicação é feita via HTTPS quando em produção
+- Senhas nunca ficam armazenadas no front-end  
+- LocalStorage guarda apenas dados básicos do login  
+- Comunicação HTTPS recomendada em produção  
+- Nenhum dado sensível é mantido no client  
 
-O front-end não armazena dados sensíveis
+---
 
-Autora
-Nathália Aparecida Costa Zaguini
-Projeto acadêmico — FATEC
+## Autora
 
-Licença
-Este projeto é de uso educacional e não possui fins comerciais.
+Nathália Aparecida Costa Zaguini 
+Projeto acadêmico – FATEC  
+
+---
+
+## Licença
+
+Projeto para estudo e demonstração, sem fins comerciais.
+
+---
