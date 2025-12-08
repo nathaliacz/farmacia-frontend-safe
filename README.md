@@ -26,23 +26,19 @@ Este repositório contém a interface front-end do projeto **Farmácia Alto Cust
 
 farmacia-frontend-safe/
 │
-├── css/
-│ └── style.css
-│
-├── js/
-│ ├── login.js
-│ ├── admin.js
-│ ├── enderecosUsuario.js
-│ ├── app.js
-│ └── config.js
-│
 ├── index.html
 ├── login.html
 ├── admin.html
-└── README.md
-
-
----
+│
+├── css/
+│   └── style.css
+│
+└── js/
+    ├── app.js
+    ├── login.js
+    ├── admin.js
+    ├── enderecosUsuario.js
+    └── config.js   ← NÃO vai para o GitHub (chave da API)
 
 ## 🔧 Tecnologias Utilizadas
 
