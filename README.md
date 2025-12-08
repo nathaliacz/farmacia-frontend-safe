@@ -26,25 +26,23 @@ Este repositório contém a interface front-end do projeto Farmácia Alto Custo,
 
 ## Estrutura do Projeto
 
-farmacia-frontend-safe/
-│
-├── css/
-│ └── style.css
-│
-├── js/
-│ ├── login.js
-│ ├── admin.js
-│ ├── enderecosUsuario.js
-│ ├── app.js
-│ └── config.js
-│
-├── index.html
-├── login.html
-├── admin.html
-└── README.md
+    farmacia-frontend-safe/
+    │
+    ├── css/
+    │   └── style.css
+    │
+    ├── js/
+    │   ├── login.js
+    │   ├── admin.js
+    ├── enderecosUsuario.js
+    │   ├── app.js
+    │   └── config.js
+    │
+    ├── index.html
+    ├── login.html
+    ├── admin.html
+    └── README.md
 
-yaml
-Copiar código
 
 ---
 
@@ -65,15 +63,11 @@ Copiar código
 
 git clone https://github.com/nathaliacz/farmacia-frontend-safe.git
 
-shell
-Copiar código
 
 ### 2. Acessar a pasta
 
 cd farmacia-frontend-safe
 
-perl
-Copiar código
 
 ### 3. Iniciar um servidor local (opcional, mas recomendado)
 
@@ -86,15 +80,11 @@ Ou usando Python:
 
 python -m http.server 5500
 
-makefile
-Copiar código
 
 Acesse:
 
 http://localhost:5500/
 
-yaml
-Copiar código
 
 ---
 
@@ -111,8 +101,6 @@ POST /api/v1/usuarios
 POST /api/v1/usuarios/login
 GET /api/v1/usuarios/{id}
 
-shell
-Copiar código
 
 #### Farmácia
 POST /api/v1/farmacias
@@ -120,16 +108,12 @@ POST /api/v1/farmacias/login
 GET /api/v1/farmacias/{id}
 GET /api/v1/farmacias/proximas?cep=XXXX&raio=XX
 
-shell
-Copiar código
 
 #### Estoque
 POST /api/v1/estoque?farmaciaId=1&medicamentoId=2&quantidade=10
 GET /api/v1/estoque/por-farmacia/{id}
 GET /api/v1/estoque/por-medicamento/{id}
 
-yaml
-Copiar código
 
 ---
 
@@ -139,8 +123,6 @@ O arquivo `js/config.js` inclui:
 
 const GOOGLE_API_KEY = "SUA_CHAVE_AQUI";
 
-yaml
-Copiar código
 
 A chave deve ser fornecida por você.
 
