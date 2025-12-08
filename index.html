@@ -8,8 +8,6 @@
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         rel="stylesheet"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-        crossorigin="anonymous"
     >
 
     <link rel="stylesheet" href="css/style.css">
@@ -17,30 +15,60 @@
 <body>
 
 <div class="container mt-4">
+
+    <!-- 🔵 BOTÃO LOGIN (mostra apenas quando NÃO estiver logado) -->
+    <div id="areaLogin" class="mb-3 text-end" style="display:block;">
+        <a href="login.html" class="btn btn-outline-primary">Entrar / Criar Conta</a>
+    </div>
+
+    <!-- 🔵 ÁREA DO USUÁRIO LOGADO -->
+    <div id="areaUsuario" class="p-3 mb-4 border rounded shadow-sm bg-info-subtle" style="display:none;">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5 id="nomeUsuario" class="m-0 fw-bold"></h5>
+            <button class="btn btn-danger btn-sm" onclick="logout()">Sair</button>
+        </div>
+
+        <hr>
+
+        <h5>Meus Endereços</h5>
+
+        <div id="listaEnderecos" class="mb-3">
+            <!-- carregado via JS -->
+        </div>
+
+        <h6>Adicionar Endereço</h6>
+        <div class="row g-2">
+            <div class="col-sm-4"><input id="apelidoEndereco" class="form-control" placeholder="Apelido"></div>
+            <div class="col-sm-4"><input id="cepEndereco" class="form-control" placeholder="CEP"></div>
+            <div class="col-sm-4"><input id="logradouroEndereco" class="form-control" placeholder="Logradouro"></div>
+            <div class="col-sm-3"><input id="numeroEndereco" class="form-control" placeholder="Número"></div>
+            <div class="col-sm-3"><input id="bairroEndereco" class="form-control" placeholder="Bairro"></div>
+            <div class="col-sm-3"><input id="cidadeEndereco" class="form-control" placeholder="Cidade"></div>
+            <div class="col-sm-3"><input id="estadoEndereco" class="form-control" placeholder="UF"></div>
+            <div class="col-sm-6"><input id="complementoEndereco" class="form-control" placeholder="Complemento"></div>
+            <div class="col-sm-6 d-grid">
+                <button class="btn btn-primary" onclick="salvarEndereco()">Salvar Endereço</button>
+            </div>
+        </div>
+
+        <p id="msgEnderecos" class="mt-2 fw-bold"></p>
+    </div>
+    <!-- 🔵 FIM DA ÁREA DO USUÁRIO -->
+
     <h2>Busca de Medicamentos de Alto Custo</h2>
     <p class="text-muted">Encontre as farmácias mais próximas que possuem seu medicamento em estoque.</p>
 
     <form id="form-busca" class="row g-3 mb-4 p-3 border rounded shadow-sm bg-light">
         <div class="col-md-5">
             <label for="input-medicamento" class="form-label">Medicamento:</label>
-            <input
-                type="text"
-                id="input-medicamento"
-                class="form-control"
-                placeholder="Nome do Medicamento (Ex: rituximab)"
-                required
-            >
+            <input type="text" id="input-medicamento" class="form-control" placeholder="Ex: rituximab" required>
         </div>
+
         <div class="col-md-4">
             <label for="input-localizacao" class="form-label">Sua Localização:</label>
-            <input
-                type="text"
-                id="input-localizacao"
-                class="form-control"
-                placeholder="Seu CEP (Ex: 08675-000)"
-                required
-            >
+            <input type="text" id="input-localizacao" class="form-control" placeholder="Seu CEP" required>
         </div>
+
         <div class="col-md-2">
             <label for="select-raio" class="form-label">Raio (km):</label>
             <select id="select-raio" class="form-select">
@@ -49,6 +77,7 @@
                 <option value="20" selected>20 km</option>
             </select>
         </div>
+
         <div class="col-md-1 d-flex align-items-end">
             <button type="submit" class="btn btn-primary w-100">Buscar</button>
         </div>
@@ -59,39 +88,31 @@
             <h4>Localização das Farmácias</h4>
             <div id="map" style="height: 500px; border: 1px solid #ccc; border-radius: 5px;"></div>
         </div>
+
         <div class="col-md-4">
             <h4>Farmácias Encontradas</h4>
-            <div
-                id="lista-resultados"
-                class="list-group"
-                style="max-height: 500px; overflow-y: auto; border: 1px solid #ccc; border-radius: 5px;"
-            >
+            <div id="lista-resultados" class="list-group" style="max-height:500px; overflow-y:auto;">
                 <p class="p-3 text-muted text-center">Aguardando sua busca...</p>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Bootstrap JS -->
-<script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-    crossorigin="anonymous"
-></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<!-- Seu JS da página -->
+<!-- LOGIN + ENDEREÇOS -->
+<script src="js/enderecosUsuario.js"></script>
+
 <script src="js/app.js"></script>
 
-<!-- Google Maps JS (usa o callback initMap) -->
 <script src="js/config.js"></script>
 <script>
-    const script = document.createElement("script");
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_API_KEY}&callback=initMap&v=weekly`;
-    script.async = true;
-    script.defer = true;
-    document.head.appendChild(script);
+const script = document.createElement("script");
+script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_API_KEY}&callback=initMap&v=weekly`;
+script.async = true;
+script.defer = true;
+document.head.appendChild(script);
 </script>
 
 </body>
 </html>
-
